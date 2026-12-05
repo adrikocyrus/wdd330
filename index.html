@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CinePick – Movie & Watchlist Discovery Hub</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="./styles/main.css" />
+  <script type="module" src="./js/main.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="./index.html" class="logo">🎬 CINE<span>PICK</span></a>
+      <nav aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a href="./index.html" class="active">Home</a></li>
+          <li><a href="./browse/index.html">Browse</a></li>
+          <li><a href="./watchlist/index.html">My Watchlist</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <h1>FIND YOUR NEXT FAVORITE</h1>
+        <p>Discover trending movies and television shows to enjoy.</p>
+        <form id="hero-search-form" class="search-bar" action="./browse/index.html" method="GET">
+          <label for="hero-search" class="sr-only">Search movies or shows</label>
+          <input type="search" id="hero-search" name="q" placeholder="Search movies or shows..." required />
+          <button type="submit" class="btn-primary">Search</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="media-section container">
+      <h2>TRENDING MOVIES</h2>
+      <div id="trending-movies" class="media-grid">
+        <p class="status-msg">Loading trending movies...</p>
+      </div>
+    </section>
+
+    <section class="media-section container">
+      <h2>TRENDING TV SHOWS</h2>
+      <div id="trending-tv" class="media-grid">
+        <p class="status-msg">Loading trending TV shows...</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 CinePick | Built by Adriko Cyrus | Powered by TMDB</p>
+    </div>
+  </footer>
+</body>
+</html>
