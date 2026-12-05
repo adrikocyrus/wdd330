@@ -1,4 +1,3 @@
-// Using TVMaze open API for reliable, instant movie & show discovery without regional blocks
 const BASE_URL = 'https://tvmaze.com';
 export const IMAGE_BASE_URL = '';
 
