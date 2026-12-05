@@ -34,6 +34,90 @@ export async function getTrendingTV() {
   return data.results;
 }
 
+// Retrieve detailed movie information
+export async function getMovieDetails(movieId) {
+  if (!movieId) {
+    throw new Error("TMDB movie ID is required.");
+  }
+
+  return await fetchTMDB(`/movie/${movieId}?language=en-US`);
+}
+
+// Retrieve detailed TV show information
+export async function getTVDetails(tvId) {
+  if (!tvId) {
+    throw new Error("TMDB TV show ID is required.");
+  }
+
+  return await fetchTMDB(`/tv/${tvId}?language=en-US`);
+}
+
+// Get movie cast and crew
+export async function getMovieCredits(movieId) {
+  if (!movieId) {
+    throw new Error("TMDB movie ID is required.");
+  }
+
+  return await fetchTMDB(`/movie/${movieId}/credits?language=en-US`);
+}
+
+// Get movie trailers and videos
+export async function getMovieVideos(movieId) {
+  if (!movieId) {
+    throw new Error("TMDB movie ID is required.");
+  }
+
+  return await fetchTMDB(`/movie/${movieId}/videos?language=en-US`);
+}
+
+// Get TV show cast and crew
+export async function getTVCredits(tvId) {
+  if (!tvId) {
+    throw new Error("TMDB TV show ID is required.");
+  }
+
+  return await fetchTMDB(`/tv/${tvId}/credits?language=en-US`);
+}
+
+// Get TV show trailers and videos
+export async function getTVVideos(tvId) {
+  if (!tvId) {
+    throw new Error("TMDB TV show ID is required.");
+  }
+
+  return await fetchTMDB(`/tv/${tvId}/videos?language=en-US`);
+}
+
+// Search for movies
+export async function searchMovies(query) {
+  if (!query || !query.trim()) {
+    return [];
+  }
+
+  const encodedQuery = encodeURIComponent(query.trim());
+
+  const data = await fetchTMDB(
+    `/search/movie?query=${encodedQuery}&include_adult=false&language=en-US&page=1`
+  );
+
+  return data.results;
+}
+
+// Search for TV shows
+export async function searchTVShows(query) {
+  if (!query || !query.trim()) {
+    return [];
+  }
+
+  const encodedQuery = encodeURIComponent(query.trim());
+
+  const data = await fetchTMDB(
+    `/search/tv?query=${encodedQuery}&language=en-US&page=1`
+  );
+
+  return data.results;
+}
+
 // Get movie poster URL
 export function getPosterUrl(posterPath) {
   if (!posterPath) {
@@ -41,4 +125,13 @@ export function getPosterUrl(posterPath) {
   }
 
   return `https://image.tmdb.org/t/p/w500${posterPath}`;
+}
+
+// Get actor profile image URL
+export function getProfileUrl(profilePath) {
+  if (!profilePath) {
+    return "https://placehold.co/150x225?text=No+Image";
+  }
+
+  return `https://image.tmdb.org/t/p/w185${profilePath}`;
 }

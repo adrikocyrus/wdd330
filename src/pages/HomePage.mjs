@@ -16,7 +16,8 @@ export default async function HomePage() {
         <a href="/" class="active">Home</a>
         <a href="#movies">Movies</a>
         <a href="#tv-shows">TV Shows</a>
-        <a href="#watchlist">Watchlist</a>
+        <a href="/?page=watchlist">Watchlist</a>
+        <a href="/?page=search">Search</a>
       </nav>
 
       <a href="#movies" class="nav-button">Explore</a>

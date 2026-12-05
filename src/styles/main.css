@@ -54,7 +54,7 @@ a {
   align-items: center;
   justify-content: space-between;
   background: var(--navy);
-  border-bottom: 1px solid rgba(255,255,255,0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .logo {
@@ -98,6 +98,29 @@ a {
 .primary-button:hover {
   background: #ff8064;
   transform: translateY(-3px);
+}
+
+/* =========================
+   DETAILS PAGE HEADER
+========================= */
+
+.details-header {
+  min-height: 75px;
+  padding: 15px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--navy);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.back-link {
+  color: var(--muted);
+  transition: color 0.3s ease;
+}
+
+.back-link:hover {
+  color: var(--coral);
 }
 
 /* =========================
@@ -243,7 +266,7 @@ a {
 
 .movie-card:hover {
   transform: translateY(-7px);
-  box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
 }
 
 .poster-container {
@@ -303,6 +326,319 @@ a {
 }
 
 /* =========================
+   MOVIE DETAILS
+========================= */
+
+.movie-details {
+  min-height: 550px;
+  padding: 65px 7%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.details-content {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 45px;
+  align-items: center;
+}
+
+.details-poster {
+  width: 100%;
+  max-width: 300px;
+  border-radius: 12px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+}
+
+.details-info h1,
+.tv-information h1 {
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin-bottom: 12px;
+}
+
+.details-info h3,
+.tv-information h2 {
+  color: var(--coral);
+  margin-top: 22px;
+  margin-bottom: 8px;
+}
+
+.movie-overview {
+  color: var(--muted);
+  margin: 22px 0;
+  max-width: 750px;
+}
+
+.details-info p,
+.tv-information p {
+  margin-bottom: 10px;
+}
+
+.watchlist-button {
+  display: inline-block;
+  background: var(--coral);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 13px 22px;
+  margin-top: 25px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.watchlist-button:hover {
+  background: #ff8064;
+  transform: translateY(-3px);
+}
+
+/* =========================
+   TV DETAILS
+========================= */
+
+.tv-details-page {
+  position: relative;
+  min-height: 500px;
+  padding: 65px 7%;
+  background: linear-gradient(135deg, #101522, #1c2433);
+  overflow: hidden;
+}
+
+.tv-backdrop {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.16;
+  z-index: 0;
+}
+
+.tv-details-content {
+  position: relative;
+  z-index: 1;
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 45px;
+  align-items: center;
+}
+
+.tv-poster img {
+  width: 100%;
+  max-width: 280px;
+  display: block;
+  border-radius: 12px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+}
+
+.tv-information {
+  max-width: 750px;
+}
+
+.tv-rating {
+  color: var(--gold);
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+/* =========================
+   CAST MEMBERS
+========================= */
+
+.cast-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.cast-card {
+  min-width: 0;
+  background: var(--charcoal);
+  border-radius: 10px;
+  overflow: hidden;
+  text-align: center;
+  padding-bottom: 15px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cast-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.3);
+}
+
+.cast-card img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  display: block;
+  background: #293244;
+}
+
+.cast-card h3 {
+  font-family: "Poppins", sans-serif;
+  font-size: 0.9rem;
+  padding: 12px 8px 3px;
+}
+
+.cast-card p {
+  color: var(--muted);
+  font-size: 0.78rem;
+  padding: 0 8px;
+}
+
+/* =========================
+   MOVIE AND TV TRAILERS
+========================= */
+
+.trailer-section {
+  background: #151c29;
+}
+
+.trailer-container {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
+}
+
+.trailer-container iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+/* =========================
+   WATCHLIST
+========================= */
+
+.watchlist-page {
+  min-height: 75vh;
+  padding: 65px 7%;
+}
+
+.watchlist-page h1 {
+  font-family: "Poppins", sans-serif;
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+
+.watchlist-page > p {
+  color: var(--muted);
+  margin-bottom: 35px;
+}
+
+.watchlist-item {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.remove-watchlist {
+  background: #b83c35;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.3s ease;
+}
+
+.remove-watchlist:hover {
+  background: #e34d43;
+}
+
+.empty-watchlist {
+  text-align: center;
+  padding: 70px 20px;
+  background: var(--charcoal);
+  border-radius: 12px;
+}
+
+.empty-watchlist p {
+  color: var(--muted);
+  margin: 15px 0 25px;
+}
+
+/* =========================
+   SEARCH PAGE
+========================= */
+
+.search-page {
+  min-height: 75vh;
+}
+
+.search-hero {
+  text-align: center;
+  padding: 75px 7%;
+  background: linear-gradient(120deg, #101522, #1c2433);
+}
+
+.search-hero h1 {
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(2rem, 5vw, 3rem);
+  margin-bottom: 12px;
+}
+
+.search-hero p {
+  color: var(--muted);
+  margin-bottom: 25px;
+}
+
+.search-form {
+  max-width: 650px;
+  margin: auto;
+  display: flex;
+  gap: 10px;
+}
+
+.search-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid #394459;
+  border-radius: 6px;
+  background: var(--charcoal);
+  color: var(--white);
+  font-size: 1rem;
+}
+
+.search-form button {
+  padding: 14px 25px;
+  background: var(--coral);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.search-form button:hover {
+  background: #ff8064;
+}
+
+.empty-results {
+  text-align: center;
+  padding: 45px 15px;
+}
+
+.empty-results p {
+  color: var(--muted);
+}
+
+/* =========================
    FOOTER
 ========================= */
 
@@ -310,7 +646,7 @@ a {
   padding: 45px 7%;
   text-align: center;
   background: #0b101b;
-  border-top: 1px solid rgba(255,255,255,0.08);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .footer p {
@@ -329,6 +665,10 @@ a {
 
 @media (max-width: 1000px) {
   .movie-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .cast-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
@@ -374,6 +714,11 @@ a {
     gap: 15px;
   }
 
+  .cast-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+  }
+
   .section-heading h2 {
     font-size: 1.5rem;
   }
@@ -381,10 +726,39 @@ a {
   .section-note {
     font-size: 0.7rem;
   }
+
+  .details-content,
+  .tv-details-content {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .details-poster,
+  .tv-poster img {
+    max-width: 240px;
+    margin: auto;
+  }
+
+  .movie-details,
+  .tv-details-page {
+    padding: 45px 6%;
+  }
+
+  .watchlist-page {
+    padding: 45px 5%;
+  }
+
+  .watchlist-page h1 {
+    font-size: 2rem;
+  }
 }
 
 @media (max-width: 450px) {
   .movie-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cast-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -399,7 +773,35 @@ a {
   .navbar nav a {
     font-size: 0.8rem;
   }
+
+  .search-form {
+    flex-direction: column;
+  }
+
+  .search-form button {
+    width: 100%;
+  }
+
+  .section-heading h2 {
+    font-size: 1.3rem;
+  }
+
+  .details-header {
+    padding: 12px 5%;
+  }
+
+  .details-header .logo {
+    font-size: 1.4rem;
+  }
+
+  .back-link {
+    font-size: 0.85rem;
+  }
 }
+
+/* =========================
+   ACCESSIBILITY
+========================= */
 
 @media (prefers-reduced-motion: reduce) {
   *,
