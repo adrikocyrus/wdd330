@@ -135,3 +135,21 @@ export function getProfileUrl(profilePath) {
 
   return `https://image.tmdb.org/t/p/w185${profilePath}`;
 }
+
+// Get available movie genres
+export async function getMovieGenres() {
+  const data = await fetchTMDB(
+    "/genre/movie/list?language=en-US"
+  );
+
+  return data.genres;
+}
+
+// Get available TV show genres
+export async function getTVGenres() {
+  const data = await fetchTMDB(
+    "/genre/tv/list?language=en-US"
+  );
+
+  return data.genres;
+}

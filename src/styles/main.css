@@ -813,3 +813,57 @@ a {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* =========================
+   WATCHLIST CATEGORIES
+========================= */
+
+.watchlist-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 30px 0;
+}
+
+.category-button {
+  padding: 12px 20px;
+  border: 1px solid var(--muted);
+  border-radius: 8px;
+  background: var(--charcoal);
+  color: var(--white);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.category-button:hover,
+.category-button.active {
+  background: var(--coral);
+  color: var(--white);
+  border-color: var(--coral);
+}
+
+.category-select {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  padding: 10px;
+  border: 1px solid var(--muted);
+  border-radius: 6px;
+  background: var(--charcoal);
+  color: var(--white);
+  cursor: pointer;
+}
+
+.watchlist-item label {
+  display: block;
+  margin: 12px 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.category-select:focus,
+.category-button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
